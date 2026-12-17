@@ -15,7 +15,7 @@ env:
 
 jobs:
   cleanup:
-    runs-on: ubuntu-latest
+    runs-on: namespace-profile-linux-small
     permissions:
       actions: read
       contents: read

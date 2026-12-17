@@ -22,7 +22,7 @@ env:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: namespace-profile-linux-default
     permissions:
       contents: read
     steps:
@@ -40,7 +40,7 @@ jobs:
 
   test:
     needs: check
-    runs-on: ubuntu-latest
+    runs-on: namespace-profile-linux-default
     permissions:
       contents: read
     env:
@@ -69,7 +69,7 @@ jobs:
 
   deploy:
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: namespace-profile-linux-default
     outputs:
       url: ${{ steps.deploy.outputs.url }}
     permissions:
@@ -103,7 +103,7 @@ jobs:
     # so it runs alongside test and deploy rather than after them.
     needs: check
     # tcut's browser pane records through WebKit, which macOS has built in.
-    runs-on: macos-latest
+    runs-on: nscloud-macos-tahoe-arm64-4x7
     timeout-minutes: 30
     permissions:
       contents: read
@@ -149,7 +149,7 @@ jobs:
     # Links the demo and the preview, so it waits for both.
     if: github.event_name == 'pull_request'
     needs: [deploy, demo]
-    runs-on: ubuntu-latest
+    runs-on: namespace-profile-linux-small
     permissions:
       contents: read
       issues: write
