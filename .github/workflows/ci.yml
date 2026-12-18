@@ -103,7 +103,7 @@ jobs:
     # so it runs alongside test and deploy rather than after them.
     needs: check
     # tcut's browser pane records through WebKit, which macOS has built in.
-    runs-on: nscloud-macos-tahoe-arm64-4x7
+    runs-on: namespace-profile-macos-default
     timeout-minutes: 30
     permissions:
       contents: read
